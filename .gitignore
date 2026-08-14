@@ -1,0 +1,14 @@
+# Quarto / Pandoc generated artifacts
+/.quarto/
+/paper_files/
+paper.pdf
+paper.docx
+paper.html
+paper.md
+paper.typ
+
+# System & Editor files
+.DS_Store
+.vscode/
+.idea/
+*.tmp

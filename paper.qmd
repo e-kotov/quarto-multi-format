@@ -1,0 +1,133 @@
+---
+title: "Multi-Format Academic Publishing Template for Book Chapters and Journal Manuscripts"
+subtitle: "Demonstrating Simultaneous PDF (Typst), MS Word (DOCX), HTML, and Markdown Output in Quarto"
+authors:
+  - name: Jane Doe
+    email: jane.doe@example.edu
+    orcid: 0000-0000-0000-0000
+    affiliations:
+      - ref: uni_a
+      - ref: inst_b
+
+  - name: John Smith
+    email: john.smith@example.org
+    orcid: 0000-0000-0000-0001
+    affiliations:
+      - ref: uni_c
+
+affiliations:
+  - id: uni_a
+    name: Department of Spatial Analytics, Example University
+    city: Cityville
+    country: Country A
+  - id: inst_b
+    name: Institute for Advanced Computational Social Science
+    city: Metropolis
+    country: Country B
+  - id: uni_c
+    name: School of Urban Planning & Policy, Research State University
+    city: Technopolis
+    country: Country C
+
+abstract: |
+  This template repository demonstrates how to configure Quarto for simultaneous multi-format academic publishing. Designed primarily for academic book chapters—such as those following the Edward Elgar / Academic Press 169mm x 244mm trim size—this template renders high-quality PDF outputs using Typst, custom-styled Microsoft Word documents (DOCX), interactive web pages (HTML), and GitHub-Flavored Markdown (GFM). It includes automated Lua filters for live word count budget tracking (main body vs. references) and proper DOCX author metadata formatting.
+
+max_words: 7500
+
+format:
+  typst:
+    template: custom.typ
+    keep-typ: true
+  docx:
+    reference-doc: reference-doc.docx
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+  gfm: default
+
+filters:
+  - filters/wordcount.lua
+  - filters/metadata-injection.lua
+
+bibliography: references.bib
+# APA 6th Edition CSL style from Zotero/CSL repository (CC BY-SA 3.0)
+csl: apa-6th-edition.csl
+citeproc: true
+---
+
+*Word count: WC_MAIN words (main text) + WC_REFS words (references) = WC_TOTAL words (total)* \
+*Remaining budget: WC_REM words out of 7500*
+
+# Introduction
+
+Modern scientific publishing increasingly requires researchers to submit manuscripts in multiple formats simultaneously. Publishers often ask for Microsoft Word (`.docx`) files for editorial markup, PDF files for review and proofing, and web-ready HTML or Markdown for open-access repositories and preprints [@johnson2024]. Managing separate source files for each target format leads to version drift, formatting errors, and unnecessary administrative burden.
+
+This repository provides a battle-tested, general-purpose template based on [Quarto](https://quarto.org) that addresses these challenges. By writing a single source document (`paper.qmd`), authors can generate four distinct output formats with a single command:
+
+1. **Typst PDF** (`.pdf`): Typeset using the lightweight [Typst](https://typst.app) engine set to standard 169 mm × 244 mm book trim size (common for academic publishers like Edward Elgar, Routledge, and Springer).
+2. **Microsoft Word** (`.docx`): Styled using a custom reference Word document (`reference-doc.docx`) with metadata formatting handled via Lua filters.
+3. **Standalone HTML** (`.html`): Interactive, accessible web document with table of contents and responsive layout.
+4. **GitHub-Flavored Markdown** (`.gfm` / `.md`): Plain markdown optimized for GitHub repository previews.
+
+# Methodological Setup and Architecture
+
+The compilation pipeline combines Quarto's multi-engine rendering capabilities with custom Pandoc Lua filters. As illustrated in @fig-workflow, document metadata and prose flow through two key processing stages.
+
+![Multi-format publication pipeline demonstrating single-source compilation to Typst PDF, Word DOCX, HTML, and Markdown.](figures/sample_diagram.svg){#fig-workflow width=100%}
+
+## Lua Filter Enhancements
+
+Standard Markdown tools often fall short when handling complex academic requirements such as publisher word limits and multi-author affiliation blocks. This template incorporates two Lua filters located in the `filters/` directory:
+
+### Live Word Count Tracking (`filters/wordcount.lua`)
+Academic book chapters and journal submissions strictly enforce word limits. Calculating word counts manually—or relying on basic string splitting—leads to inaccurate counts because citations, figure captions, and reference lists are handled inconsistently.
+
+The `wordcount.lua` filter solves this by:
+- Executing `citeproc` internally to resolve all BibTeX keys into formatted bibliography text.
+- Separating words into main text (`WC_MAIN`) and reference text (`WC_REFS`).
+- Subtracting total words (`WC_TOTAL`) from the target limit (`max_words: 7500`) to compute remaining word budget (`WC_REM`).
+- Replacing placeholder strings directly inside the output document.
+
+### DOCX Metadata Injection (`filters/metadata-injection.lua`)
+While Typst and HTML natively render structured author YAML blocks, default Pandoc DOCX exporters omit formatted author lists, affiliations, and contact emails. The `metadata-injection.lua` filter intercepts the document AST when compiling for DOCX and injects cleanly formatted author, affiliation, and email paragraphs at the top of the Word document.
+
+# Analytical Demonstrations
+
+To illustrate cross-referencing and formatting capabilities, this section includes sample citations, mathematical equations, and structured data tables.
+
+## Citations and References
+The template uses standard Quarto citation syntax. For narrative citations, use `@smith2023` (e.g., as discussed by @smith2023). For parenthetical citations, use `[@miller2022]` (e.g., spatial boundaries remain a key challenge [@miller2022]).
+
+## Mathematical Equations
+Inline math equations, such as $E = mc^2$ or spatial decay functions $f(d) = e^{-\lambda d}$, compile cleanly across all four output formats. Display equations are also fully supported:
+
+$$
+S_i = \sum_{j=1}^{N} \frac{W_j}{d_{ij}^\alpha}
+$$ {#eq-gravity}
+
+Equation {@eq-gravity} represents a spatial gravity formulation commonly used in urban spatial analysis [@smith2023].
+
+## Cross-Referenced Tables
+Tables created using Markdown syntax are automatically numbered and cross-referenced. See @tbl-comparison for a comparison of output targets.
+
+| Output Format | File Extension | Engine / Mechanism | Target Use Case |
+|:---|:---|:---|:---|
+| **Typst PDF** | `.pdf` | Typst (169×244mm template) | Print / Publisher submission |
+| **MS Word** | `.docx` | Pandoc + `metadata-injection.lua` | Publisher editing & review |
+| **HTML Web** | `.html` | Quarto HTML engine | Web hosting & open access |
+| **Markdown** | `.md` | Pandoc GFM exporter | Preprints & GitHub preview |
+
+: Comparison of supported output formats and target use cases in the multi-format template. {#tbl-comparison}
+
+# Conclusion and Best Practices
+
+Using a single-source Quarto pipeline ensures consistency across all published variants of an academic chapter or manuscript. Researchers can write once, track word limits automatically, and produce publisher-ready files without manual reformatting.
+
+To adapt this template for your own research project:
+1. Update the YAML metadata in `paper.qmd` with your title, author names, and affiliations.
+2. Edit `references.bib` with your own BibTeX entries.
+3. Modify `custom.typ` if your target publisher requires different page trim sizes or margins.
+4. Run `quarto render paper.qmd` to compile all target formats simultaneously.
