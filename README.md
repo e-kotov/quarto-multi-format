@@ -2,7 +2,7 @@
 
 [![Quarto](https://img.shields.io/badge/Quarto-1.4+-blue.svg)](https://quarto.org)
 [![Typst](https://img.shields.io/badge/Typst-0.11+-239dad.svg)](https://typst.app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
 
 A minimal, educational template repository for single-source academic publishing using [Quarto](https://quarto.org). 
 
@@ -69,7 +69,7 @@ quarto-multi-format/
 ├── Makefile                        # Build automation Makefile
 ├── render.sh                       # Shell script wrapper for rendering
 ├── .gitignore                      # Git ignore rules for generated artifacts
-├── LICENSE                         # MIT License
+├── LICENSE                         # CC0 1.0 Universal License
 └── README.md                       # Repository documentation
 ```
 
@@ -179,5 +179,5 @@ set page(
 
 ## 📄 Attributions & License
 
-- **Repository Template Code & Configuration**: Released under the [MIT License](LICENSE).
+- **Template Files, Scripts, & Configuration**: Dedicated to the public domain under the [CC0 1.0 Universal Public Domain Dedication](LICENSE). You may copy, modify, distribute, and build upon the template code, Typst styles, Lua filters, and scripts without restriction.
 - **Citation Style Language (`apa-6th-edition.csl`)**: Sourced from the official [Zotero / Citation Style Language (CSL) Style Repository](http://www.zotero.org/styles/apa-6th-edition) ([GitHub: citation-style-language/styles](https://github.com/citation-style-language/styles)). Created by Simon Kornblith, Brenton M. Wiernik, Bruce D'Arcus, Curtis M. Humphrey, Richard Karnesky, and Sebastian Karcher. Licensed under [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)](http://creativecommons.org/licenses/by-sa/3.0/).
